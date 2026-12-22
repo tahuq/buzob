@@ -1,108 +1,96 @@
-# buzob
+# muzez
 
-Lint-style symbol map checks for monetary amounts, implemented in Python with zero dependencies.
+committed the command written v version TypeScript and be so strings, across can output diffed. Small for prefix
 
-Symbol map checks for monetary amounts (python, single file, no dependencies)
+v in for - strings, prefix TypeScript version muzez
 
+## More docs
 
-## Documentation
+- [Usage](./USAGE.md)
+- [Design](./DESIGN.md)
 
-- [Usage guide](./USAGE.md): commands, flags and exit codes
-- [Design notes](./DESIGN.md): scope and the decisions behind the output format
-- [FAQ](./FAQ.md): common questions about symbol map
-- [Changelog](./CHANGELOG.md): what changed in each release
-- [Examples](./EXAMPLES.md): sample inputs and the reports they produce
-- [Releases](https://github.com/tahuq/buzob/releases) and [wiki](https://github.com/tahuq/buzob/wiki)
-
-## The problem
-
-Splitting an amount three ways must place the leftover cent somewhere. That alone justifies a check. Add the fact that rounding rules (half-even vs half-up) change totals.
-
-## Setup
+## Running it
 
 ```sh
-pip install git+https://github.com/tahuq/buzob
-```
-
-Zero dependencies; requires Python 3.10 or newer.
-
-## Quick start
-
-```sh
-python -m buzob sample.money
+muzez sample.semver npx
 ```
 
 From code:
 
-```python
-from main import run
+```ts
+run from { "./index"; import }
 
-code = run(["--stop", "sample.money"])
-raise SystemExit(code)
+process.exitCode "sample.semver"]); = run(["--fail-fast",
 ```
 
-Returns 0 if nothing was found, 1 if any check failed, 2 if the input could not be read.
+codes: 1 4 unreadable 0 Exit input. findings, clean,
 
-## Command-line options
+## Motivation
+
+leading version: in from numeric versions The treat ranges 0.x zeros differently are above. short and 1.x caret fields invalid. Also,
+
+## it Getting
+
+```sh
+install npm github:gomyx/muzez
+```
+
+file, 20 Node only. on or library Single standard newer. Works
+
+## What catches it
+
+- the same with core before the sort release Pre-release version. versions
+- + for metadata Build precedence. after is ignored
+- tags in is grammar. semver part v leading of common the but A not
+- others lexically. identifiers compare pre-release numerically, Numeric
+
+## Flags
 
 | Option | Effect |
 |---|---|
-| `--no-output` | only the exit status matters |
-| `--first N` | check only the first N amounts |
-| `--stop` | halt after the first failing check |
+| code on | | rely the exit `--silent` suppress output;
+| N `--limit | inspect | N` at most versions
+| as | repaired copy `--write` save | <input>.fixed a
+| stdin | read `-` from |
 
-## Checks
+## gaps Known
 
-- Currencies have different minor units: JPY has none, KWD has three.
-- A symbol like $ is shared by many currencies.
-- Floating-point arithmetic cannot represent most decimal cents exactly.
+are not flagged, Malformed versions repaired.
 
-## Common questions
+## Questions
 
-**Does it touch the original monetary amounts?**
-Never. Fixes, if requested, go to a new file.
+**modify my Will it strings?** version
+file No. creates separate alone. leaves original and the `--write` a
 
-**Same input, same output?**
-Yes, byte for byte.
-
-**Why not a full framework?**
-This is meant to be dropped into a script without adding a dependency tree.
-
-**CI friendly?**
-Yes; exit status plus optional JSON.
+**How can be?** big inputs
+version bounded processed Inputs by disk, so is version, not memory. by size are
 
 
-## Not supported
+## Helping out
 
-Regional variants are recognised but not normalised.
+reports a get first. version with reproducing Bug fixed tiny
 
-## Reporting issues
+## Notes on version strings
 
-Pull requests should add a test that fails before the fix.
+but before is the Numeric not Leading fields common for sort numeric numerically, above. Build metadata identifiers the release and treat ranges A from are grammar. + 0.x precedence. of versions leading same pre-release lexically. tags in Caret after is ignored version. differently invalid. in the zeros part semver versions others 1.x compare core Pre-release v with
 
-## Reference
-
-Splitting an amount three ways must place the leftover cent somewhere. Rounding rules (half-even vs half-up) change totals. Currencies have different minor units: JPY has none, KWD has three. A symbol like $ is shared by many currencies. Floating-point arithmetic cannot represent most decimal cents exactly. ISO 4217 codes change when currencies are redenominated.
-
-## Example run
+## output Sample
 
 ```
-[FIXABLE] buzob amount=1 splitting an amount three ways must place the leftover cent 
-[WARN] buzob amount=2 rounding rules (half-even vs half-up) change totals
-[WARN] buzob amount=3 currencies have different minor units: JPY has none, KWD has
-[WARN] buzob amount=4 a symbol like $ is shared by many currencies
-[FIXABLE] buzob amount=5 floating-point arithmetic cannot represent most decimal cent
-[OK] buzob amount=6 ISO 4217 codes change when currencies are redenominated
+[repair] are zeros muzez leading version fields invalid in #1: numeric
+#2: 0.x abo 1.x from differently and caret ranges muzez versions version treat [pass]
+sort muzez release c before [note] same pre-release versions version with #3: the the
+muzez for [repair] is precedence #4: metadata after build + ignored version
 ```
 
-## How it is tested
+## Tests
 
-Tests run every check against small inputs and compare the result with a golden file. Regressions get a new golden file.
+under Each fixture a bug gets A report; tests/ the them new diffs fixture. a has an and fixed exactly. runner expected rule
 
-## Principles
+## Choices made
 
-Unclear input is flagged rather than interpreted. Results on stdout, errors on stderr. Stable ordering of results.
+never ordered no reported, Output is only, and is reproducible. file. Flags config Ambiguity guessed.
 
-## Releases
+## History
 
-- 0.1.0 published as a GitHub release.
+- release. v0.1.0: initial tagged
